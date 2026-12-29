@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emprunts - PrêtTech{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Emprunts</h1>
+        <a href="{{ path('emprunt_new') }}" class="btn btn-warning"><i class="bi bi-box-arrow-right"></i> Nouvel emprunt</a>
+    </div>
+
+    <h2 class="h5">En cours ({{ enCours|length }})</h2>
+    {% if enCours is empty %}
+        <div class="alert alert-info">Aucun emprunt en cours.</div>
+    {% else %}
+        <div class="card shadow-sm mb-4">
+            <table class="table table-hover mb-0">
+                <thead class="table-light"><tr><th>Matériel</th><th>Emprunteur</th><th>Emprunté le</th><th>Retour prévu</th><th></th></tr></thead>
+                <tbody>
+                    {% for emprunt in enCours %}
+                        <tr class="{{ emprunt.enRetard ? 'table-danger' }}">
+                            <td><a href="{{ path('materiel_show', {id: emprunt.materiel.id}) }}">{{ emprunt.materiel.reference }}</a> {{ emprunt.materiel.nom }}</td>
+                            <td>{{ emprunt.emprunteur }}</td>
+                            <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
+                            <td>
+                                {{ emprunt.dateRetourPrevue|date('d/m/Y') }}
+                                {% if emprunt.enRetard %}<span class="badge text-bg-danger">En retard</span>{% endif %}
+                            </td>
+                            <td class="text-end">{% include 'emprunt/_retour_form.html.twig' %}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    <h2 class="h5">Derniers retours</h2>
+    {% if rendus is empty %}
+        <div class="alert alert-light border">Aucun retour enregistré.</div>
+    {% else %}
+        <div class="card shadow-sm">
+            <table class="table mb-0">
+                <thead class="table-light"><tr><th>Matériel</th><th>Emprunteur</th><th>Emprunté le</th><th>Rendu le</th></tr></thead>
+                <tbody>
+                    {% for emprunt in rendus %}
+                        <tr>
+                            <td><a href="{{ path('materiel_show', {id: emprunt.materiel.id}) }}">{{ emprunt.materiel.reference }}</a> {{ emprunt.materiel.nom }}</td>
+                            <td>{{ emprunt.emprunteur }}</td>
+                            <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
+                            <td>{{ emprunt.dateRetour|date('d/m/Y') }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

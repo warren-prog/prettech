@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel emprunteur - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Nouvel emprunteur</h1>
+    <div class="card card-body shadow-sm" style="max-width: 600px">
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            <div class="row">
+                <div class="col-md-6">{{ form_row(form.prenom) }}</div>
+                <div class="col-md-6">{{ form_row(form.nom) }}</div>
+            </div>
+            {{ form_row(form.email) }}
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+            <a href="{{ path('emprunteur_index') }}" class="btn btn-outline-secondary">Annuler</a>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

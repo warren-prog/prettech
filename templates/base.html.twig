@@ -32,14 +32,34 @@
                             <a class="nav-link {{ route starts with 'materiel_' ? 'active' }}" href="{{ path('materiel_index') }}">Matériels</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link {{ route in ['emprunt_index', 'emprunt_new'] ? 'active' }}" href="{{ path('emprunt_index') }}">Emprunts</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link {{ route == 'emprunt_retards' ? 'active' }}" href="{{ path('emprunt_retards') }}">Retards</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ route starts with 'categorie_' ? 'active' }}" href="{{ path('categorie_index') }}">Catégories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ route starts with 'emprunteur_' ? 'active' }}" href="{{ path('emprunteur_index') }}">Emprunteurs</a>
+                        </li>
                     </ul>
+                    <a href="{{ path('emprunt_new') }}" class="btn btn-warning btn-sm"><i class="bi bi-box-arrow-right"></i> Nouvel emprunt</a>
                 </div>
             </div>
         </nav>
 
         <main class="container pb-5">
+            {# Messages flash : success, warning, danger... #}
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
             {% block body %}{% endblock %}
         </main>
 

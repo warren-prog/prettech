@@ -17,6 +17,7 @@
                         <th>Emprunté le</th>
                         <th>Retour prévu le</th>
                         <th>Retard</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -30,6 +31,7 @@
                             <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
                             <td>{{ emprunt.dateRetourPrevue|date('d/m/Y') }}</td>
                             <td><span class="badge text-bg-danger">{{ date('today').diff(emprunt.dateRetourPrevue).days }} jour(s)</span></td>
+                            <td class="text-end">{% include 'emprunt/_retour_form.html.twig' %}</td>
                         </tr>
                     {% endfor %}
                 </tbody>

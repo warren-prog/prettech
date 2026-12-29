@@ -1,0 +1,6 @@
+{# Bouton « Déclarer le retour » : POST + jeton CSRF. Variable attendue : emprunt #}
+<form method="post" action="{{ path('emprunt_retour', {id: emprunt.id}) }}" class="d-inline"
+      onsubmit="return confirm('Confirmer le retour de {{ emprunt.materiel.nom|e('js') }} ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ emprunt.id) }}">
+    <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-box-arrow-in-left"></i> Retour</button>
+</form>

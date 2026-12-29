@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ materiel.nom }} - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Modifier « {{ materiel.nom }} »</h1>
+    <div class="card card-body shadow-sm">
+        {% include 'materiel/_form.html.twig' with {bouton: 'Enregistrer les modifications', annuler: path('materiel_show', {id: materiel.id})} %}
+    </div>
+{% endblock %}

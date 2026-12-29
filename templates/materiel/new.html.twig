@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau matériel - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Nouveau matériel</h1>
+    <div class="card card-body shadow-sm">
+        {% include 'materiel/_form.html.twig' with {bouton: 'Ajouter', annuler: path('materiel_index')} %}
+    </div>
+{% endblock %}
