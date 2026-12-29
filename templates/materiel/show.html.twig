@@ -15,11 +15,11 @@
                 <dt class="col-sm-3">Référence</dt>
                 <dd class="col-sm-9"><code>{{ materiel.reference }}</code></dd>
                 <dt class="col-sm-3">Catégorie</dt>
-                <dd class="col-sm-9">{{ materiel.categorie }}</dd>
+                <dd class="col-sm-9">{{ materiel.categorie ? materiel.categorie.libelle : '—' }}</dd>
                 <dt class="col-sm-3">Date d'achat</dt>
-                <dd class="col-sm-9">{{ materiel.dateAchat|date('d/m/Y') }}</dd>
+                <dd class="col-sm-9">{{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : '—' }}</dd>
                 <dt class="col-sm-3">Valeur</dt>
-                <dd class="col-sm-9">{{ materiel.valeur|number_format(2, ',', ' ') }} €</dd>
+                <dd class="col-sm-9">{{ materiel.valeur is not null ? materiel.valeur|number_format(2, ',', ' ') ~ ' €' : '—' }}</dd>
                 <dt class="col-sm-3">Description</dt>
                 <dd class="col-sm-9">{{ materiel.description ?: '—' }}</dd>
             </dl>

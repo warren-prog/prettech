@@ -21,6 +21,23 @@ cd prettech
 composer install
 ```
 
+## Base de données
+
+Créer un fichier `.env.local` (jamais versionné) avec ses propres identifiants :
+
+```dotenv
+DATABASE_URL="mysql://root:@127.0.0.1:3306/prettech?serverVersion=10.11.20-MariaDB&charset=utf8mb4"
+```
+
+Puis créer la base et lancer les migrations :
+
+```bash
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate
+```
+
+Les migrations sont dans `src/Migrations/`.
+
 ## Lancer le projet
 
 ```bash

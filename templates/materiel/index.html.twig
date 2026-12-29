@@ -24,7 +24,7 @@
                         <tr>
                             <td><code>{{ materiel.reference }}</code></td>
                             <td>{{ materiel.nom }}</td>
-                            <td>{{ materiel.categorie }}</td>
+                            <td>{{ materiel.categorie ? materiel.categorie.libelle : "—" }}</td>
                             <td>{% include 'materiel/_etat_badge.html.twig' with {etat: materiel.etat} %}</td>
                             <td class="text-end">
                                 <a href="{{ path('materiel_show', {id: materiel.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
