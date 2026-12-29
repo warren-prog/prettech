@@ -31,7 +31,9 @@
                         <li class="nav-item">
                             <a class="nav-link {{ route starts with 'materiel_' ? 'active' }}" href="{{ path('materiel_index') }}">Matériels</a>
                         </li>
-                        {% block nav_extra %}{% endblock %}
+                        <li class="nav-item">
+                            <a class="nav-link {{ route == 'emprunt_retards' ? 'active' }}" href="{{ path('emprunt_retards') }}">Retards</a>
+                        </li>
                     </ul>
                 </div>
             </div>

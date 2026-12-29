@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emprunts en retard - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4"><i class="bi bi-alarm text-danger"></i> Emprunts en retard</h1>
+
+    {% if emprunts is empty %}
+        <div class="alert alert-success">Aucun emprunt en retard.</div>
+    {% else %}
+        <div class="card shadow-sm">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Matériel</th>
+                        <th>Emprunteur</th>
+                        <th>Emprunté le</th>
+                        <th>Retour prévu le</th>
+                        <th>Retard</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emprunt in emprunts %}
+                        <tr>
+                            <td>
+                                <a href="{{ path('materiel_show', {id: emprunt.materiel.id}) }}">{{ emprunt.materiel.reference }}</a>
+                                {{ emprunt.materiel.nom }}
+                            </td>
+                            <td>{{ emprunt.emprunteur }}<br><small class="text-muted">{{ emprunt.emprunteur.email }}</small></td>
+                            <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
+                            <td>{{ emprunt.dateRetourPrevue|date('d/m/Y') }}</td>
+                            <td><span class="badge text-bg-danger">{{ date('today').diff(emprunt.dateRetourPrevue).days }} jour(s)</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

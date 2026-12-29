@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\MaterielRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -54,6 +56,18 @@ class Materiel
     // Côté propriétaire : la clé étrangère categorie_id est dans la table materiel
     #[ORM\ManyToOne(inversedBy: 'materiels')]
     private ?Categorie $categorie = null;
+
+    /**
+     * @var Collection<int, Emprunt>
+     */
+    #[ORM\OneToMany(targetEntity: Emprunt::class, mappedBy: 'materiel')]
+    #[ORM\OrderBy(['dateEmprunt' => 'DESC'])]
+    private Collection $emprunts;
+
+    public function __construct()
+    {
+        $this->emprunts = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -142,6 +156,32 @@ class Materiel
         $this->categorie = $categorie;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Emprunt>
+     */
+    public function getEmprunts(): Collection
+    {
+        return $this->emprunts;
+    }
+
+    // Vrai si un emprunt est en cours (pas encore de date de retour)
+    public function isEmprunte(): bool
+    {
+        foreach ($this->emprunts as $emprunt) {
+            if (!$emprunt->isRendu()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Règle métier : seul un matériel en service et non emprunté peut être prêté
+    public function isDisponible(): bool
+    {
+        return $this->etat === self::ETAT_EN_SERVICE && !$this->isEmprunte();
     }
 
     public function __toString(): string

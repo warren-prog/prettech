@@ -7,5 +7,26 @@
         <h1 class="display-6 fw-bold">PrêtTech</h1>
         <p class="lead">Gestion du parc de matériel de l'école et des emprunts des étudiants et formateurs.</p>
         <a href="{{ path('materiel_index') }}" class="btn btn-primary">Voir le matériel</a>
+        <a href="{{ path('emprunt_retards') }}" class="btn btn-outline-danger">
+            Retards <span class="badge text-bg-danger">{{ nbRetards }}</span>
+        </a>
     </div>
+
+    <h2 class="h5 mb-3">Nombre de matériels par catégorie</h2>
+    {% if statsCategories is empty %}
+        <div class="alert alert-info">Aucune catégorie pour le moment.</div>
+    {% else %}
+        <div class="row g-3">
+            {% for stat in statsCategories %}
+                <div class="col-sm-6 col-lg-3">
+                    <a href="{{ path('materiel_index', {categorie: stat.id}) }}" class="card shadow-sm text-decoration-none h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">{{ stat.libelle }}</div>
+                            <div class="fs-3 fw-bold text-dark">{{ stat.nbMateriels }}</div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
 {% endblock %}
