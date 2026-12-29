@@ -1,9 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}PrêtTech - Accueil{% endblock %}
+{% block title %}Accueil - PrêtTech{% endblock %}
 
 {% block body %}
-    <h1>PrêtTech</h1>
-    <p>Gestion du prêt de matériel de l'école.</p>
-    <a href="{{ path('materiel_index') }}">Voir le matériel</a>
+    <div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+        <h1 class="display-6 fw-bold">PrêtTech</h1>
+        <p class="lead">Gestion du parc de matériel de l'école et des emprunts des étudiants et formateurs.</p>
+        <a href="{{ path('materiel_index') }}" class="btn btn-primary">Voir le matériel</a>
+    </div>
 {% endblock %}

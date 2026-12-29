@@ -1,9 +1,38 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}PrêtTech - Matériels{% endblock %}
+{% block title %}Matériels - PrêtTech{% endblock %}
 
 {% block body %}
-    <h1>Liste du matériel</h1>
-    <p>La liste arrive au jalon 2.</p>
-    <a href="{{ path('app_home') }}">Retour à l'accueil</a>
+    <h1 class="h3 mb-4">Liste du matériel</h1>
+
+    {% if materiels is empty %}
+        <div class="alert alert-info">Aucun matériel pour le moment.</div>
+    {% else %}
+        <div class="card shadow-sm">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Référence</th>
+                        <th>Nom</th>
+                        <th>Catégorie</th>
+                        <th>État</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for materiel in materiels %}
+                        <tr>
+                            <td><code>{{ materiel.reference }}</code></td>
+                            <td>{{ materiel.nom }}</td>
+                            <td>{{ materiel.categorie }}</td>
+                            <td>{% include 'materiel/_etat_badge.html.twig' with {etat: materiel.etat} %}</td>
+                            <td class="text-end">
+                                <a href="{{ path('materiel_show', {id: materiel.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
 {% endblock %}

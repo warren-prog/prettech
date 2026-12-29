@@ -41,3 +41,4 @@ php bin/console debug:router
 |------------------|--------------|
 | `app_home`       | `/`          |
 | `materiel_index` | `/materiels` |
+| `materiel_show`  | `/materiels/{id}` |

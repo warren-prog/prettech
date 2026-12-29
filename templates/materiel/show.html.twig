@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ materiel.nom }} - PrêtTech{% endblock %}
+
+{% block body %}
+    <a href="{{ path('materiel_index') }}" class="btn btn-link px-0 mb-3">&larr; Retour à la liste</a>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h1 class="h3">
+                {{ materiel.nom }}
+                {% include 'materiel/_etat_badge.html.twig' with {etat: materiel.etat} %}
+            </h1>
+            <dl class="row mb-0 mt-3">
+                <dt class="col-sm-3">Référence</dt>
+                <dd class="col-sm-9"><code>{{ materiel.reference }}</code></dd>
+                <dt class="col-sm-3">Catégorie</dt>
+                <dd class="col-sm-9">{{ materiel.categorie }}</dd>
+                <dt class="col-sm-3">Date d'achat</dt>
+                <dd class="col-sm-9">{{ materiel.dateAchat|date('d/m/Y') }}</dd>
+                <dt class="col-sm-3">Valeur</dt>
+                <dd class="col-sm-9">{{ materiel.valeur|number_format(2, ',', ' ') }} €</dd>
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">{{ materiel.description ?: '—' }}</dd>
+            </dl>
+        </div>
+    </div>
+{% endblock %}

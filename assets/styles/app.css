@@ -1,3 +1,2 @@
-body {
-    background-color: skyblue;
-}
+/* Styles propres à PrêtTech (Bootstrap fait le reste) */
+.table td, .table th { vertical-align: middle; }

@@ -1,0 +1,8 @@
+{# Badge coloré selon l'état du matériel. Variable attendue : etat #}
+{% set badges = {
+    'en_service':    {couleur: 'success', libelle: 'En service'},
+    'en_reparation': {couleur: 'warning', libelle: 'En réparation'},
+    'hors_service':  {couleur: 'danger',  libelle: 'Hors service'},
+} %}
+{% set badge = badges[etat] ?? {couleur: 'secondary', libelle: etat} %}
+<span class="badge text-bg-{{ badge.couleur }}">{{ badge.libelle }}</span>
